@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entraide étudiante</title></head>
+<body>
+<nav>
+  <a href="{% url 'accueil' %}">Accueil</a>
+  {% url 'probleme_list' as u %}{% if u %}<a href="{{ u }}">Problèmes</a>{% endif %}
+  {% if user.is_authenticated %}
+    {% url 'profil_list' as u %}{% if u %}<a href="{{ u }}">Aidants</a>{% endif %}
+    {% url 'reponse_list' as u %}{% if u %}<a href="{{ u }}">Réponses</a>{% endif %}
+    {% url 'vote_list' as u %}{% if u %}<a href="{{ u }}">Votes</a>{% endif %}
+    {% url 'seance_list' as u %}{% if u %}<a href="{{ u }}">Séances</a>{% endif %}
+  {% endif %}
+  {% url 'ouverts' as u %}{% if u %}<a href="{{ u }}">Ouverts</a>{% endif %}
+  {% url 'classement' as u %}{% if u %}<a href="{{ u }}">Classement</a>{% endif %}
+  {% url 'dashboard' as u %}{% if u %}<a href="{{ u }}">Tableau de bord</a>{% endif %}
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}
+      {{ user.username }} <button>Déconnexion</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Connexion</a> <a href="{% url 'inscription' %}">Inscription</a>
+  {% endif %}
+</nav>
+{% for m in messages %}<p><strong>{{ m }}</strong></p>{% endfor %}
+{% block content %}{% endblock %}
+</body></html>
