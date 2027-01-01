@@ -1,0 +1,18 @@
+{# Formulaire de filtrage inclus dans les trois pages #}
+<form>
+  <select name="matiere"><option value="">Toutes les matières</option>
+    {% for x in matieres %}
+    <option value="{{ x.pk }}" {% if x.pk == m %}selected{% endif %}>{{ x }}</option>
+    {% endfor %}
+  </select>
+  {# Le niveau sert seulement aux problèmes ouverts #}
+  {% if avec_niveau %}
+    <select name="niveau">
+        <option value="">Tous les niveaux</option>
+      {% for x in niveaux %}
+      <option value="{{ x.pk }}" {% if x.pk == n %}selected{% endif %}>{{ x }}</option>
+      {% endfor %}
+    </select>
+  {% endif %}
+  <button>Filtrer</button>
+</form>

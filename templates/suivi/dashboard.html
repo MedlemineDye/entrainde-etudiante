@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+{# Statistiques : problèmes résolus et délai de réponse #}
+<h1>Tableau de bord</h1>
+{% include "suivi/filtres.html" %}
+<table>
+    <tr>
+        <th>Matière</th>
+        <th>Problèmes résolus</th>
+    </tr>
+{% for s in stats %}
+<tr>
+    <td>{{ s.nom }}</td>
+    <td>{{ s.resolus }}</td>
+</tr>{% endfor %}
+</table>
+<p>Total résolus : {{ total }}</p>
+<p>Délai moyen de première réponse : {% if delai_heures is not None %}{{ delai_heures }} h{% else %}aucune donnée{% endif %}</p>
+{% endblock %}

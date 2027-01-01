@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+{# Points des aidants par matière #}
+<h1>Classement des aidants</h1>
+{% include "suivi/filtres.html" %}
+<table>
+    <tr>
+        <th>Matière</th>
+        <th>Aidant</th>
+        <th>Points</th>
+    </tr>
+{% for l in lignes %}
+<tr>
+    <td>{{ l.matiere }}</td>
+    <td>{{ l.aidant }}</td>
+    <td>{{ l.points }}</td>
+</tr>
+{% endfor %}
+</table>
+<p>Total des points : {{ total }}</p>
+{% endblock %}
