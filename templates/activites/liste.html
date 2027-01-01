@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ titre }}</h1>
+{% url create_url as c %}<a href="{{ c }}">Ajouter</a>
+<ul>
+{% for o in object_list %}{% url detail_url o.pk as d %}
+<li>
+    <a href="{{ d }}">{{ o }}</a>
+</li>
+{% empty %}
+<li>Aucun élément.</li>
+{% endfor %}
+</ul>
+{% endblock %}

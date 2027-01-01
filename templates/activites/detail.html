@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ object }}</h1>
+{% if object.contenu %}
+<p>{{ object.contenu }}</p>
+<p>Auteur : {{ object.auteur }} | {{ object.date }}</p>
+<p>Problème : {{ object.probleme }}</p>
+{% elif object.lieu %}
+<p>Aidant : {{ object.aidant }} | {{ object.date }} à {{ object.heure }} | {{ object.lieu }}</p>
+<p>Problème : {{ object.probleme }} | Enregistrée le {{ object.cree_le }}</p>
+{% else %}
+<p>{{ object.reponse }}</p>
+<p>Auteur : {{ object.auteur }} | {{ object.date }} | Utile : {{ object.utile|yesno:"oui,non" }}</p>
+{% endif %}
+{% endblock %}
