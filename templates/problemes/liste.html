@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Problèmes</h1>
+<a href="{% url 'probleme_create' %}">Publier un problème</a>
+<ul>
+{% for p in object_list %}
+  <li><a href="{{ p.get_absolute_url }}">{{ p.titre }}</a> - {{ p.matiere }}, {{ p.niveau }} - {{ p.get_statut_display }}</li>
+  {% empty %}
+  <li>Aucun problème.</li>
+{% endfor %}
+</ul>
+{% endblock %}

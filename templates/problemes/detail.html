@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ object.titre }}</h1>
+<p>{{ object.matiere }} | {{ object.niveau }} | {{ object.auteur }} | {{ object.date }} | <b>{{ object.get_statut_display }}</b></p>
+<p>{{ object.description|linebreaksbr }}</p>
+{% if object.capture %}
+<img src="{{ object.capture.url }}" alt="capture" width="400">
+{% endif %}
+{% if user == object.auteur or user.est_admin %}
+  <a href="{% url 'probleme_update' object.pk %}">Modifier</a>
+  <a href="{% url 'probleme_delete' object.pk %}">Supprimer</a>
+{% endif %}
+{% endblock %}

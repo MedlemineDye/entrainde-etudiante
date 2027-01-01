@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post">{% csrf_token %}
+  <p>Confirmer la suppression de « {{ object }} » ?</p>
+  <button>Oui, supprimer</button> <a href="{% url 'accueil' %}">Annuler</a>
+</form>
+{% endblock %}
