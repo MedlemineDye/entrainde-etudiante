@@ -31,13 +31,14 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'comptes',
+    'entrainde',
 ]
 
 MIDDLEWARE = [
@@ -123,7 +124,7 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-INSTALLED_APPS += ["comptes", "entrainde"]
+
 AUTH_USER_MODEL = "comptes.User"
 TEMPLATES[0]["DIRS"] = [BASE_DIR / "templates"]
 LANGUAGE_CODE = "fr-fr"
