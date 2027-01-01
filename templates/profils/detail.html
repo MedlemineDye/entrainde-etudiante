@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+{# Informations sur l'aidant et ses réponses #}
+<h1>{{ object }}</h1>
+<p>{{ object.presentation }}</p>
+<p>Disponible : {{ object.disponible|yesno:"oui,non" }}</p>
+<h2>Ses réponses</h2>
+<ul>
+  {% for r in object.utilisateur.reponses.all %}<li>{{ r }}</li>
+  {% empty %}<li>Aucune.</li>{% endfor %}
+</ul>
+{# Boutons réservés au propriétaire et à l'admin #}
+{% if user == object.utilisateur or user.est_admin %}
+  <a href="{% url 'profil_update' object.pk %}">Modifier</a>
+  <a href="{% url 'profil_delete' object.pk %}">Supprimer</a>
+{% endif %}
+{% endblock %}

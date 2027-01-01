@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+{# Liste de tous les profils d'aidants #}
+<h1>Aidants</h1>
+<a href="{% url 'profil_create' %}">Créer un profil</a>
+<ul>
+  {% for p in object_list %}
+    <li><a href="{% url 'profil_detail' p.pk %}">{{ p }}</a></li>
+  {% empty %}
+    <li>Aucun profil.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
