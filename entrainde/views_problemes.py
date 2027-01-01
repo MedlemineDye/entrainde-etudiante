@@ -1,6 +1,5 @@
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
-
 from .forms import ProblemeForm
 from .models import Probleme
 from .permissions import ProprietaireRequis, RoleRequis
